@@ -59,7 +59,7 @@ header.top{padding:1.2rem 0 .6rem}
 .tools .btn{white-space:nowrap;font-size:.88rem;padding:.3rem .8rem}
 @media(max-width:360px){h1{font-size:1.4rem!important}.tools .btn{font-size:.8rem;padding:.3rem .6rem}}
 .flash{background:var(--tint);transition:background .3s}
-.tag{color:var(--muted);margin-top:.35rem;max-width:34ch}
+.tag{color:var(--muted);margin:.6rem 0 0;max-width:60ch;font-size:.98rem}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.85rem;color:var(--muted);background:var(--surface)}
 main{padding-bottom:1rem}
 section{margin-top:1.8rem}
@@ -167,11 +167,11 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px soli
     <div class="brand">
       <div>
         <h1 style="display:flex;align-items:center;gap:.6rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="52" height="52" aria-hidden="true" style="border-radius:22%;flex:none"><rect width="1024" height="1024" fill="#E86A1B"/><g transform="translate(297 125)"><path d="M70 690 V540 C70 330 360 470 360 300 C360 130 70 250 70 100" fill="none" stroke="#FFFFFF" stroke-width="134" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="100" r="84" fill="#294270"/></g></svg>Poster Path</h1>
-        <p class="tag">Pick a handful of posters, put them in order, and walk them with others.</p>
       </div>
       <div class="tools"><button class="btn quiet sm" id="bigtext" data-act="larger">Larger text</button>
         <button class="btn quiet sm" id="themebtn" data-act="theme">Dark mode</button></div>
     </div>
+    <p class="tag">Build a path through the posters by topic, method, institution… or get a surprise path! Save it, share it, explore it alone or with others as you network at CHI.</p>
     <div class="row" style="margin-top:.7rem"><span class="chip" id="datachip">Loading programme…</span></div>
   </header>
   <main id="main" tabindex="-1"></main>
@@ -513,7 +513,7 @@ function renderTours(){
   $("#main").innerHTML=`
   <section>
     <h2>Make a route</h2>
-    <p class="muted">Choose posters you want people to see, in the order you’d walk them. Every poster is up on one day only, so a tour belongs to one day.</p>
+    <p class="muted">Choose posters you want to see, in the order you’d walk them. Every poster is up on one day only, so a tour belongs to one day.</p>
     <div class="row" style="margin-top:.6rem">
       <button class="btn primary" data-act="new">Build a tour</button>
       <button class="btn" data-act="surprise" aria-expanded="${!!S.suggesting}">Suggest me a tour</button>
@@ -545,7 +545,7 @@ function renderBuild(){
   </section>
   <section>
     <h2>2. Choose posters</h2>
-    <p class="muted small" style="margin:.2rem 0 0">Posters are up all day, so for now you only choose a day. You’ll decide how and when the tour runs in step 3.</p>
+    <p class="muted small" style="margin:.2rem 0 0">Posters are up all day, so you only need to choose a day. Step 3 is the pace and saving.</p>
     <div class="grid2"><div><label for="rday">Which day?</label><select id="rday"><option value="">Any day</option>${days.map(x=>`<option${S.rday===x?" selected":""}>${esc(x)}</option>`).join("")}</select></div></div>
     <h3 style="margin-top:1rem">Your route</h3>
     <div id="route" style="margin-top:.6rem"></div>
@@ -1002,7 +1002,7 @@ document.addEventListener("click",async e=>{
       S.draft=newDraft({title:"Suggested tour, "+date,blurb:"Posters that few other tours include. Swap anything you like.",sessionId:sid,stops:st});
       S.rday=date;saveDraft();setView("build");say("Suggestion ready. Swap anything you like.");break}
     case "suggestmore":{
-      if(!d.sessionId){say("Choose a poster session first, or add one poster, so I know which day to use");break}
+      if(!d.sessionId){say("Choose a day first, or add one poster, so I know which day to use");break}
       const have=new Set(d.stops.map(s=>s.pid));
       const pool=(S.matches||[]).map(id=>P.get(id)).filter(p=>p&&p.loc&&p.sessions.includes(d.sessionId)&&!have.has(p.id));
       if(!pool.length){say("No more posters in this list for that day");break}
