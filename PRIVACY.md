@@ -2,7 +2,7 @@
 
 Poster Path is a prototype built for a conference competition. This notice says plainly what it does with data. It is a draft: the person responsible for the project should confirm the details with their institution's data protection officer before relying on it.
 
-**Who is responsible:** [name and contact of the person or institution responsible: to be confirmed]
+**Who is responsible:** Marta Cecchinato
 
 ## The short version
 
@@ -37,8 +37,8 @@ Please do not put names, email addresses or other personal details in a tour tit
 - Press "Make private" on a public tour to remove it, and its follows, from the directory.
 - Press "Unfollow" to remove your follow and take your one off the count.
 - To remove everything, clear your browser's site data. Your anonymous ID is then forgotten, and any public tours made from it can no longer be changed by you.
-- Shared directory data will be deleted after the event, by [date to be confirmed].
-- To ask for something to be removed, contact: [contact to be confirmed].
+- Shared directory data will be deleted after the event, by 30 June 2027.
+- To ask for something to be removed, contact: marta.cecchinato@northumbria.ac.uk.
 
 ## Your rights
 
