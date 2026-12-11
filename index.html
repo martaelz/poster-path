@@ -261,7 +261,9 @@ function normalise(raw){
 async function loadProgramme(){
   let raw=null;
   if(FEED){try{raw=await (await fetch(FEED)).json()}catch(e){raw=null}}
-  if(!raw)raw=JSON.parse($("#snapshot").textContent);
+  if(!raw){const el=$("#snapshot");if(el&&el.textContent.trim().length>10)raw=JSON.parse(el.textContent)}
+  if(!raw){try{raw=await (await fetch("data/snapshot.json")).json()}catch(e){raw=null}}
+  if(!raw){$("#main").innerHTML="<section><h2>Couldn’t load the programme</h2><p class=\"muted\">Poster Path needs data/snapshot.json next to this page. If you opened index.html straight from your computer, serve the folder with a local web server instead (see the README).</p></section>";throw new Error("no programme data")}
   const n=normalise(raw);P=n.posters;SES=n.sessions;QUIET=n.quiet;CONF=n.conf;MAXN=n.maxn;
   $("#datachip").textContent=CONF.name+" programme, "+plural(P.size,"poster");
 }
