@@ -335,7 +335,7 @@ function mapSVG(t,cur,visited){
   });
   const off=t.stops.length-pts.length;
   return `<svg class="map" viewBox="0 0 600 390" role="img" aria-label="Schematic map of the four poster zones for ${esc(s.date)}, with ${pts.length} stops marked in order. The list of stops gives the same locations in words.">${g}</svg>
-  <p class="muted small">Schematic only: zone positions come from a photo of the hall, not a floor plan. Yellow badges show your route order. The small # is the poster’s own number. Dots are boards, laid out in a snake pattern within each zone, which is my assumption.${off?" "+plural(off,"stop")+" can’t be shown (wrong day or no location listed).":""}</p>`;
+  <p class="muted small">Schematic only, not to scale.${off?" "+plural(off,"stop")+" can’t be shown (wrong day or no location listed).":""}</p>`;
 }
 
 /* ---------- state ---------- */
