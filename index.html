@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>Poster Path: build and share routes through the CHI posters</title>
-<meta name="claude:search" content="Poster Path is a mobile-first web app for CHI attendees to build walking tours through the poster hall. You search the programme, pick posters, order them, set a pace, and share the route as a tour code. A walk mode steps through each stop with discussion prompts. Similar to a trail guide or playlist maker for conference posters.">
+<meta name="claude:search" content="Poster Path is a mobile-first web app for CHI attendees to build walking routes through the poster hall. You search the programme by topic, pick posters, order them on a map of the hall, and keep the tour private or make it public for others to follow. A walk mode steps through each stop. Similar to a playlist maker for conference posters.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/AtkinsonHyperlegible-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/AtkinsonHyperlegible-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/AtkinsonHyperlegible-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/AtkinsonHyperlegible-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Rubik-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Rubik-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/Rubik-800-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/Rubik-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
 :root{
   --bg:#FAF6EE; --surface:#FFFFFF; --ink:#1B2A47; --muted:#4B5878; --line:#DDD5C4;
   --route:#294270; --route-ink:#FFFFFF; --accent:#E86A1B; --mark:#F4B32B; --mark-ink:#1B2A47;
@@ -172,7 +178,7 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px soli
   <footer id="foot"></footer>
 </div>
 <nav class="tabs" aria-label="Sections">
-  <button data-act="tab" data-v="tours">Tours<span class="count" id="inboxcount" hidden></span></button>
+  <button data-act="tab" data-v="tours">Tours</button>
   <button data-act="tab" data-v="browse">Browse</button>
   <button data-act="tab" data-v="build">Build<span class="count" id="buildcount" hidden></span></button>
   <button data-act="tab" data-v="walk">Walk</button>
@@ -185,6 +191,8 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px soli
 // Set FEED to a programme URL (for example the CHI 2027 latest.json) when self-hosting.
 // Poster locations (zone and number) are not in the programme feed, so they come from the organisers' spreadsheet as "locations".
 const FEED = null;
+// Shared directory database (Supabase). The publishable key is designed to be public. Never put a secret key here.
+const SUPABASE = {url:"https://tfuxbpfdadvzwtdybdhv.supabase.co",key:"sb_publishable_EFTTqVZACTvYP0P78TNUdQ_86m1PE5_"};
 const PACES = [[3,"Quick look, about 3 min per poster"],[5,"Conversation, about 5 min per poster"],[8,"Slow, with rests, about 8 min per poster"]];
 const DEFAULT_PACE = 5;
 const nearestPace = v=>PACES.map(p=>p[0]).reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a,DEFAULT_PACE);
@@ -280,43 +288,20 @@ function coverage(stops){
 const inSession=(pid,sid)=>{const p=P.get(pid);return !!(p&&sid&&p.sessions.includes(sid))};
 const minutes=t=>t.stops.length*(t.pace||DEFAULT_PACE);
 const sessLabel=id=>SES.has(id)?SES.get(id).label:"No time chosen";
-const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
-function slotsForDay(day){
-  const out=[];
-  SES.forEach(s=>{if(s.day===day)out.push({kind:"poster session",startHM:s.startHM,endHM:s.endHM,start:s.start})});
-  QUIET.forEach(q=>{if(q.day===day)out.push({kind:q.kind,startHM:q.startHM,endHM:q.endHM,start:q.start})});
-  return out.sort((a,b)=>a.start-b.start);
-}
-function timing(t){
-  const s=SES.get(t.sessionId),mins=minutes(t),st=hm2min(t.startTime);
-  if(!s||st==null)return {mins,s,startMin:null,endMin:null,ctx:null};
-  const sl=slotsForDay(s.day).find(x=>st>=hm2min(x.startHM)&&st<hm2min(x.endHM));
-  return {mins,s,startMin:st,endMin:st+mins,ctx:sl?sl.kind:"between programme slots"};
-}
-const CTX_TEXT=k=>k==="poster session"?"That’s during a poster session, likely the busiest time.":(k==="lunch"||k==="break")?"That’s during "+k+", likely quieter than a poster session.":"That’s between programme slots.";
-function whenText(t){
-  const s=SES.get(t.sessionId);if(!s)return "No day yet";
-  if(t.role==="guide")return s.date+(t.startTime?", starting "+t.startTime:", start time not set");
-  return s.date+", any time that day";
-}
-function whoLine(t){
-  const s=SES.get(t.sessionId),day=s?s.date:"";
-  if(t.role==="guide")return (t.by?"Guided by "+esc(t.by)+(t.email?", "+`<a href="mailto:${esc(t.email)}">${esc(t.email)}</a>`:"")+". ":"")+esc(whenText(t))+". ";
-  return (t.by?"Curated by "+esc(t.by)+". ":"")+esc(day)+", walk it any time. ";
-}
+function whenText(t){const s=SES.get(t.sessionId);return s?s.date:"No day yet"}
 /* ---------- share codes ---------- */
 const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
 function encodeTour(t){
-  return "PW1."+b64(JSON.stringify({e:CONF.name,t:t.title,b:t.by||"",c:t.email||"",a:t.access||"",r:t.role==="guide"?"guide":"curator",g:t.cap||8,k:t.pace||DEFAULT_PACE,s:t.sessionId||0,w:t.startTime||"",n:t.blurb||"",p:t.stops.map(s=>s.prompt?[s.pid,s.prompt]:[s.pid])}));
+  return "PW1."+b64(JSON.stringify({e:CONF.name,t:t.title,k:t.pace||DEFAULT_PACE,s:t.sessionId||0,n:t.blurb||"",p:t.stops.map(s=>[s.pid])}));
 }
 function decodeTour(code){
   code=(code||"").trim();
   if(!code.startsWith("PW1."))throw new Error("That doesn’t look like a Poster Path tour code. It should start with PW1.");
   let o;try{o=JSON.parse(unb64(code.slice(4)))}catch(e){throw new Error("That tour code is damaged. Copy the whole code and try again.")}
-  const stops=(o.p||[]).filter(x=>P.has(x[0])).map(x=>({pid:x[0],prompt:x[1]||""}));
+  const stops=(o.p||[]).filter(x=>P.has(x[0])).map(x=>({pid:x[0],prompt:""}));
   if(!stops.length)throw new Error("None of this tour’s posters are in the programme loaded here.");
-  return {id:uid(),title:o.t||"Shared tour",by:o.b||"",email:o.c||"",access:o.a||"",blurb:o.n||"",pace:nearestPace(o.k||DEFAULT_PACE),sessionId:SES.has(o.s)?o.s:null,role:o.r==="guide"?"guide":"curator",cap:o.g||8,startTime:o.w||"",stops,dropped:(o.p||[]).length-stops.length};
+  return {id:uid(),title:o.t||"Shared tour",blurb:o.n||"",pace:nearestPace(o.k||DEFAULT_PACE),sessionId:SES.has(o.s)?o.s:null,stops,dropped:(o.p||[]).length-stops.length};
 }
 async function copyText(text,ta){
   try{await navigator.clipboard.writeText(text);say("Copied");return}catch(e){}
@@ -354,9 +339,9 @@ function mapSVG(t,cur,visited){
 }
 
 /* ---------- state ---------- */
-const S={suggesting:false,confirmKey:null,topicMax:36,chips:new Set(),chipMode:"any",limit:30,rday:"",fresh:false,matches:[],bquiet:false,brole:"",view:"tours",mine:LS.get("pw:mine",[]),draft:LS.get("pw:draft",null),walk:null,sharing:null,confirmDel:null,q:"",onlyDay:false,starters:[],joins:LS.get("pw:joins",{}),adding:null,publishing:null,showMissed:null,keepFirst:false,bq:"",bday:""};
+const S={suggesting:false,confirmKey:null,topicMax:36,chips:new Set(),chipMode:"any",limit:30,rday:"",fresh:false,matches:[],view:"tours",mine:LS.get("pw:mine",[]),draft:LS.get("pw:draft",null),walk:null,sharing:null,confirmDel:null,q:"",onlyDay:false,starters:[],joins:LS.get("pw:joins",{}),adding:null,publishing:null,showMissed:null,keepFirst:false,bq:"",bday:""};
 const progress=()=>LS.get("pw:progress",{});
-function newDraft(base){return Object.assign({id:uid(),title:"",by:"",email:"",access:"",blurb:"",role:"curator",cap:8,autoOpt:true,pace:DEFAULT_PACE,sessionId:null,startTime:"",stops:[]},base||{})}
+function newDraft(base){return Object.assign({id:uid(),title:"",blurb:"",autoOpt:true,pace:DEFAULT_PACE,sessionId:null,stops:[]},base||{})}
 if(!S.draft)S.draft=newDraft();
 const saveDraft=()=>{LS.set("pw:draft",S.draft);updateCount()};
 function updateCount(){const c=$("#buildcount"),n=S.draft.stops.length;c.hidden=!n;c.textContent=n}
@@ -468,31 +453,8 @@ function setView(v){
 }
 function footer(){
   return "<p>Poster Path is a prototype built on the "+esc(CONF.name)+" programme and the organisers’ in-person poster location list (zone and number for each poster), so it runs today and can switch to the CHI 2027 data when it is published. Programme data © ACM CHI 2026, licensed under CC BY-NC-SA 4.0.</p>"+
-  "<p>Tours, notes and photos stay on your device. If you publish a tour to the directory, the tour, your name and your email (if you add one) become visible to other Poster Path users. When you add someone’s tour and choose to tell them, they see your name. Nothing else is collected.</p>";
-}
-function absStart(t){const s=SES.get(t.sessionId),st=hm2min(t.startTime);if(!s||st==null)return null;return s.start+(st-hm2min(s.startHM))*60000}
-function calHtml(t){
-  if(t.role!=="guide"||!t.startTime)return "";
-  const a=absStart(t);if(a==null||!t.stops.length)return "";
-  const b=a+minutes(t)*60000,f=ms=>new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g,"");
-  const first=P.get(t.stops[0].pid);
-  const details="Poster walk: "+t.stops.map((s,i)=>(i+1)+". "+(P.get(s.pid)?P.get(s.pid).title:"")).join("; ")+(t.by?". Guide: "+t.by+(t.email?" ("+t.email+")":""):"")+". Meet at "+(first?locText(first):"the first poster")+".";
-  const g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(t.title)+"&dates="+f(a)+"/"+f(b)+"&details="+encodeURIComponent(details);
-  const o="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject="+encodeURIComponent(t.title)+"&startdt="+encodeURIComponent(new Date(a).toISOString())+"&enddt="+encodeURIComponent(new Date(b).toISOString())+"&body="+encodeURIComponent(details);
-  return `<p class="small" style="margin:.5rem 0 0">Remind me: <a href="${g}" target="_blank" rel="noopener">Add to Google Calendar</a>, <a href="${o}" target="_blank" rel="noopener">Add to Outlook calendar</a></p>`;
-}
-function updateSoon(){
-  const sec=$("#soon");if(!sec)return;
-  const now=Date.now(),items=[];
-  S.mine.forEach(t=>{if(t.role!=="guide"||!t.startTime)return;const a=absStart(t);if(a==null)return;if(now<a+minutes(t)*60000&&a-now<24*3600e3)items.push({t,a})});
-  if(!items.length){sec.hidden=true;sec.innerHTML="";return}
-  items.sort((x,y)=>x.a-y.a);sec.hidden=false;
-  sec.innerHTML=`<h2>Coming up</h2><ul class="list" style="margin-top:.6rem">${items.map(({t,a})=>{
-    const mins=Math.round((a-now)/60000),when=mins>60?"at "+t.startTime:mins>0?"in "+mins+" minutes":"now";
-    const own=!t.origin,n=own&&Dir.status==="ready"?Dir.joins.filter(j=>j.tid===t.id).length:0;
-    const extra=own?(n?" "+plural(n,"person")+" told you they’re coming.":""):(S.joins[t.origin.tid]?" You told "+esc(t.by||"the guide")+" you’d be there.":"");
-    return `<li><strong>${esc(t.title)}</strong> starts ${when}.${extra}<br><span class="where">${esc(whenText(t))}</span><div class="row" style="margin-top:.4rem"><button class="btn sm primary" data-act="walk" data-id="${t.id}">Open walk</button></div></li>`}).join("")}</ul>
-    <p class="muted small">Poster Path can only show this while it’s open. For a reminder that reaches you anywhere, add the walk to your calendar from its row below.</p>`;
+  "<p>Privacy: tours, notes and photos stay on your device. If you publish a tour, its title, description and posters become public. No names, emails or contact details are collected. Following a tour adds one to a public count, tied to a random ID and not to you.</p>"+
+  "<p><a href=\"https://github.com/martaelz/poster-path/blob/main/PRIVACY.md\" target=\"_blank\" rel=\"noopener\">Read the full privacy notice</a></p>";
 }
 function dayChip(t){const s=SES.get(t.sessionId);return s?s.date:"No day"}
 function tourSummary(t){
@@ -514,24 +476,24 @@ function progLine(t){
   return out;
 }
 function tourRow(t,mine){
-  const sharing=S.sharing===t.id,pr=progress()[t.id],run=runOf(t),pub=mine&&t.published;
+  const sharing=S.sharing===t.id,pr=progress()[t.id],run=runOf(t),pub=mine&&t.published&&!t.origin;
+  const n=pub&&Dir.status==="ready"?Dir.countFor(t.id):null;
   return `<li id="row-${t.id}">
-    <h3>${esc(t.title||"Untitled tour")} <span class="chip">${esc(dayChip(t))}</span> <span class="chip">${t.role==="guide"?"Guided walk":"Self-guided route"}</span>${pub?` <span class="chip">Published, anyone can browse</span>`:(mine&&!t.origin?` <span class="chip">Private, this device only</span>`:"")}</h3>
-    <p class="muted small">${esc(t.blurb||"")}${t.by?(t.role==="guide"?" Guide: ":" Curated by ")+esc(t.by)+".":""}${t.origin?" Added from the directory.":""}</p>
-    <p class="small">${esc(tourSummary(t))}</p>
-    ${t.role==="guide"&&t.access?`<p class="small"><strong>Access notes:</strong> ${esc(t.access)}</p>`:""}
+    <h3>${esc(t.title||"Untitled tour")} <span class="chip">${esc(dayChip(t))}</span> ${t.origin?`<span class="chip">Following</span>`:(pub?`<span class="chip">Public</span>`:`<span class="chip">Private</span>`)}</h3>
+    <p class="muted small">${esc(t.blurb||"")}</p>
+    <p class="small">${esc(tourSummary(t))}${pub?`<span data-follow="${t.id}">${n!=null?". "+(n===1?"1 person follows":n+" people follow")+" this tour":""}</span>`:""}</p>
     ${progLine(t)}
     <div class="row" style="margin-top:.5rem">
       <button class="btn primary sm" data-act="walk" data-id="${t.id}">${run?"Walk it again":(pr&&Object.keys(pr.visited||{}).length?"Continue walking":"Walk this tour")}</button>
-      <button class="btn sm" data-act="edit" data-id="${t.id}">${mine?"Edit":"Edit a copy"}</button>
+      <button class="btn sm" data-act="edit" data-id="${t.id}">${t.origin?"Make my own copy":"Edit"}</button>
       <button class="btn quiet sm" data-act="share" data-id="${t.id}" aria-expanded="${sharing}">Share a code</button>
-      ${mine&&!t.origin?(pub?`<button class="btn quiet sm" data-act="unpublish" data-id="${t.id}">Make private</button>`:`<button class="btn quiet sm" data-act="publishask" data-id="${t.id}" aria-expanded="${S.publishing===t.id}">Publish</button>`):""}
-      ${mine?`<button class="btn quiet danger sm" data-act="del" data-id="${t.id}">${S.confirmDel===t.id?"Tap again to delete":"Delete"}</button>`:""}
+      ${mine&&!t.origin?(pub?`<button class="btn quiet sm" data-act="unpublish" data-id="${t.id}">Make private</button>`:`<button class="btn quiet sm" data-act="publishask" data-id="${t.id}" aria-expanded="${S.publishing===t.id}"${Dir.status==="off"?" disabled":""}>Publish</button>`):""}
+      ${mine?`<button class="btn quiet danger sm" data-act="del" data-id="${t.id}">${S.confirmDel===t.id?"Tap again to confirm":(t.origin?"Unfollow":"Delete")}</button>`:""}
     </div>
-    ${calHtml(t)}
+    ${mine&&!t.origin&&!t.published&&Dir.status==="off"?`<p class="muted small" style="margin:.4rem 0 0">Publishing isn’t available in this version. Use “Share a code” to send this tour to someone.</p>`:""}
     ${S.publishing===t.id?`<div class="note"><p style="margin:0 0 .5rem"><strong>Publish to the directory</strong></p>
-      ${t.role==="guide"?`<p style="margin:.2rem 0">Anyone who opens Poster Path will see this tour, your name${t.email?" and your email":""}. When someone adds it and chooses to tell you, their name appears under “People joining your tours” on this page, so you know to wait for them at your start time. Once your group is full, people can still add the route to walk on their own.</p>
-      <p style="margin:.2rem 0">Poster Path can’t send emails or alerts. You’ll see new names here whenever you open it. You can unpublish at any time.</p>`:`<p style="margin:.2rem 0">Anyone who opens Poster Path will see this route${t.by?", with your name as the curator":""}. People add it to walk on their own, so you won’t be told when they do. You can unpublish at any time.</p>`}
+      <p style="margin:.2rem 0">Anyone who opens Poster Path will be able to see this tour: its title, description and posters. No name or contact detail is collected, so it isn’t linked to you in the app. Please don’t put personal details in the title or description.</p>
+      <p style="margin:.2rem 0">People can follow your tour by adding it to their own list, and you’ll see how many do, never who. You can make it private again at any time.</p>
       <div class="row" style="margin-top:.5rem"><button class="btn primary sm" data-act="publish" data-id="${t.id}">Publish tour</button><button class="btn quiet sm" data-act="publishcancel">Cancel</button></div></div>`:""}
     ${sharing?`<div class="share"><p class="small" style="margin-top:0">Send this code to anyone. They paste it under “Add a tour” and get the same route.</p>
       <label for="code-${t.id}" class="small" style="margin-top:0">Tour code</label>
@@ -540,13 +502,15 @@ function tourRow(t,mine){
       <button class="btn sm quiet" data-act="copyplain" data-id="${t.id}">Copy as a list</button></div></div>`:""}
   </li>`;
 }
+function updateFollowCounts(){
+  if(Dir.status!=="ready")return;
+  S.mine.filter(t=>t.published&&!t.origin).forEach(t=>{const el=document.querySelector('[data-follow="'+t.id+'"]');if(el){const n=Dir.countFor(t.id);el.textContent=". "+(n===1?"1 person follows":n+" people follow")+" this tour"}});
+}
 function findTour(id){return S.mine.find(t=>t.id===id)||S.starters.find(t=>t.id===id)}
 
 function renderTours(){
   const mineHtml=S.mine.length?`<ul class="list">${S.mine.map(t=>tourRow(t,true)).join("")}</ul>`:`<div class="empty">No tours yet. Build one, or ask for a suggestion.</div>`;
   $("#main").innerHTML=`
-  <section id="soon" hidden></section>
-  <section id="inboxsec" hidden></section>
   <section>
     <h2>Make a route</h2>
     <p class="muted">Choose posters you want people to see, in the order you’d walk them. Every poster is up on one day only, so a tour belongs to one day.</p>
@@ -565,7 +529,6 @@ function renderTours(){
     <div class="row" style="margin-top:.5rem"><button class="btn sm" data-act="import">Add this tour</button></div>
   </section>
   `;
-  updateSoon();updateInbox();
 }
 
 function renderBuild(){
@@ -578,6 +541,7 @@ function renderBuild(){
     <label for="t-title">Tour name</label><input type="text" id="t-title" value="${esc(d.title)}" placeholder="For example, Future of work">
     <p class="muted small" style="margin:.2rem 0 0">A tour belongs to one day, and the day is shown next to its name for everyone, so you don’t need to add it. Topics often have posters on several days.</p>
     <label for="t-blurb">One line about it (optional)</label><input type="text" id="t-blurb" value="${esc(d.blurb)}" placeholder="What will people get out of it?">
+    <p class="muted small" style="margin:.2rem 0 0">If you publish your tour, its title and this line are public. Please don’t put names or other personal details in them.</p>
   </section>
   <section>
     <h2>2. Choose posters</h2>
@@ -606,7 +570,7 @@ function renderBuild(){
     <ul class="list" id="results"></ul>
   </section>
   <section>
-    <h2>3. How will it run?</h2>
+    <h2>3. Pace and save</h2>
     <div id="formatbox"></div>
     <div class="row" style="margin-top:1rem" id="saveactions"></div>
   </section>`;
@@ -614,60 +578,14 @@ function renderBuild(){
 }
 function updateSessSelect(){if($("#formatbox"))renderFormat()}
 function renderFormat(){
-  const box=$("#formatbox");if(!box)return;
-  const d=S.draft,g=d.role==="guide",s=SES.get(d.sessionId),slots=s?slotsForDay(s.day):[];
-  const guideF=`
-    <div class="grid2">
-      <div><label for="t-by">Your full name</label><input type="text" id="t-by" value="${esc(d.by)}" placeholder="First name and surname" autocomplete="name"></div>
-      <div><label for="t-email">Contact email (optional)</label><input type="text" id="t-email" value="${esc(d.email)}" placeholder="you@university.edu" autocomplete="email" inputmode="email"></div>
-    </div>
-    <p class="muted small" style="margin:.2rem 0 0">Poster Path can’t send messages, so your email is only shown on your tour as the way to contact you. Your name and email travel inside the tour code you share and appear in the directory if you publish. The app itself stores nothing about you.</p>
-    <label for="t-start">Start time</label><input type="time" id="t-start" value="${esc(d.startTime)}">
-    ${s?`<div class="row" style="margin:.5rem 0 0">${slots.map(x=>`<button class="btn quiet sm" data-act="settime" data-t="${x.startHM}">${esc(cap1(x.kind))} ${x.startHM}</button>`).join("")}</div>
-    <p class="muted small" style="margin:.2rem 0 0">Tap a time from the programme for ${esc(s.date)}, or type your own. Any time is fine.</p>`:`<p class="muted small" style="margin:.2rem 0 0">Add a poster first, so I know which day this is.</p>`}
-    <label for="t-cap">Largest group you’ll take</label><input type="number" id="t-cap" min="2" max="12" value="${d.cap||8}">
-    <p class="muted small" style="margin:.2rem 0 0">Small groups keep posters usable for everyone. Eight is a good size, and 12 is the most Poster Path allows.</p>
-    <label for="t-access">Access notes (optional)</label>
-    <input type="text" id="t-access" value="${esc(d.access)}" placeholder="For example: slow pace, places to sit, quiet, step-free route">
-    <p class="muted small" style="margin:.2rem 0 0">Tell people what to expect. Only you know how you’ll run the walk.</p>`;
-  const curF=`
-    <label for="t-by">Curated by (optional)</label><input type="text" id="t-by" value="${esc(d.by)}" placeholder="Your name, or leave blank to stay anonymous" autocomplete="name">
-    <p class="muted small" style="margin:.2rem 0 0">As a curator you don’t share contact details or access notes. People walk your route on their own, at any time.</p>`;
-  box.innerHTML=`
-    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:.3rem">How do you want to share it?</legend>
-      <label class="check"><input type="radio" name="role" value="curator"${g?"":" checked"}> <span><strong>Curator.</strong> I’m sharing the route. People walk it on their own, at any time.</span></label>
-      <label class="check"><input type="radio" name="role" value="guide"${g?" checked":""}> <span><strong>Guide.</strong> I’ll walk it with people at a set time.</span></label>
-    </fieldset>
-    ${g?guideF:curF}
-    <label for="t-pace">Pace</label><select id="t-pace">${PACES.map(p=>`<option value="${p[0]}"${p[0]===d.pace?" selected":""}>${p[1]}</option>`).join("")}</select>
-    <div class="meter" id="meter"></div><div id="crowd"></div>`;
+  const box=$("#formatbox");if(!box)return;const d=S.draft;
+  box.innerHTML=`<label for="t-pace">Pace</label><select id="t-pace">${PACES.map(p=>`<option value="${p[0]}"${p[0]===d.pace?" selected":""}>${p[1]}</option>`).join("")}</select>
+    <div class="meter" id="meter"></div>`;
   updateMeter();
 }
-function conflicts(d,start){
-  if(Dir.status!=="ready")return null;
-  const s=SES.get(d.sessionId);if(!s)return [];
-  const pace=d.pace||DEFAULT_PACE,out=[];
-  const others=Dir.tours.filter(o=>o.id!==d.id&&o.role==="guide"&&o.startTime&&SES.get(o.sessionId)&&SES.get(o.sessionId).date===s.date);
-  d.stops.forEach((st,i)=>{const a0=start+i*pace,a1=a0+pace;
-    others.forEach(o=>{const op=nearestPace(o.pace||DEFAULT_PACE),os=hm2min(o.startTime);
-      (o.stops||[]).forEach((x,j)=>{if(x[0]===st.pid){const b0=os+j*op,b1=b0+op;if(a0<b1+5&&b0<a1+5)out.push({i,pid:st.pid,title:o.title,at:min2hm(b0),tid:o.id,by:o.by||""})}})})});
-  return out;
-}
 function updateMeter(){
-  const d=S.draft,m=$("#meter"),c=$("#crowd");if(!m)return;
-  const tm=timing(d),g=d.role==="guide";
-  let line=plural(d.stops.length,"stop")+", about "+tm.mins+" minutes";
-  if(g){line+=tm.startMin!=null?". Starting at "+min2hm(tm.startMin)+", you’d finish around "+min2hm(tm.endMin)+". "+CTX_TEXT(tm.ctx):". Add a start time to see when you’d finish."}
-  else line+=" at this pace, whenever someone walks it.";
-  m.innerHTML=`<p class="muted" style="margin:.4rem 0 0">${esc(line)}</p>`;
-  let html="";
-  if(g&&d.stops.length&&tm.startMin!=null){
-    const cf=conflicts(d,tm.startMin);
-    if(cf===null)html=`<div class="note"><strong>Crowding check</strong><p style="margin:.3rem 0 0">This looks at other published guided walks, which needs the shared directory. It isn’t available here.</p></div>`;
-    else if(!cf.length)html=`<div class="note"><strong>Crowding check</strong><p style="margin:.3rem 0 0">No other published guided walk reaches these posters at about the same time.</p></div>`;
-    else html=`<div class="note"><strong>Crowding check</strong><p style="margin:.3rem 0 .2rem">${plural(cf.length,"stop")} would overlap with another guided walk:</p><ul style="margin:0;padding-left:1.1rem">${cf.slice(0,5).map(x=>`<li style="margin-bottom:.5rem">Stop ${x.i+1}, ${esc(P.get(x.pid).title)}, overlaps with “${esc(x.title)}”${x.by?", guided by "+esc(x.by):""}, at about ${x.at}. <button class="btn quiet sm" data-act="showtour" data-id="${esc(x.tid)}">View that walk</button></li>`).join("")}</ul><div class="row" style="margin-top:.5rem"><button class="btn sm" data-act="quieterstart">Suggest a quieter start time</button></div></div>`;
-  }
-  c.innerHTML=html;
+  const d=S.draft,m=$("#meter");if(!m)return;
+  m.innerHTML=`<p class="muted" style="margin:.4rem 0 0">${esc(plural(d.stops.length,"stop")+", about "+minutes(d)+" minutes at this pace, whenever someone walks it.")}</p>`;
 }
 function _updateRoute(){
   const d=S.draft,box=$("#route");if(!box)return;
@@ -675,7 +593,6 @@ function _updateRoute(){
   $("#mapbox").innerHTML=d.stops.length?mapSVG(d,-1,null):`<p class="muted">Add a poster to see it on the map.</p>`;
   if(!d.stops.length){box.innerHTML=`<div class="empty">Nothing here yet. Search below and add the first poster.</div>`;$("#routeactions").innerHTML="";$("#saveactions").innerHTML="";updateCount();return}
   const missing=d.sessionId?d.stops.filter(s=>!inSession(s.pid,d.sessionId)):[];
-  const g=d.role==="guide";
   box.innerHTML=(missing.length?(()=>{const cov=coverage(d.stops)[0],other=cov.s.date!==SES.get(d.sessionId).date;return `<div class="note" role="alert" style="border-left-color:var(--warn)"><strong class="flag">${plural(missing.length,"poster")} ${missing.length===1?"isn’t":"aren’t"} on ${esc(SES.get(d.sessionId).date)}</strong>
     <p style="margin:.3rem 0">A tour is for one day, so you can’t save it like this. ${missing.length===1?"It is":"They are"} marked below.</p>
     <div class="row"><button class="btn sm" data-act="dropoff">Remove ${missing.length===1?"it":"them"}</button>${other?`<button class="btn sm" data-act="setday" data-d="${esc(cov.s.date)}">Use ${esc(cov.s.date)} instead (${cov.n} of ${d.stops.length} posters)</button>`:""}</div></div>`})():"")+
@@ -687,8 +604,6 @@ function _updateRoute(){
       <p class="meta">${esc(p.authors)}</p>
       <p class="where">${esc(dayOf(p))}, ${esc(locText(p))}</p>
       ${miss?`<p class="flag">This poster is on ${esc(dayOf(p))}, but your tour is on ${esc(SES.get(d.sessionId).date)}.</p>`:""}
-      ${g?`<label class="small" for="pr-${i}" style="margin-top:.5rem">A note for your group at this stop (optional)</label>
-      <input type="text" id="pr-${i}" data-prompt="${i}" value="${esc(s.prompt)}">`:""}
       <div class="row" style="margin-top:.5rem">
         <button class="btn quiet sm" data-act="up" data-i="${i}" aria-label="Move stop ${i+1} up"${i===0?" disabled":""}>Up</button>
         <button class="btn quiet sm" data-act="down" data-i="${i}" aria-label="Move stop ${i+1} down"${i===d.stops.length-1?" disabled":""}>Down</button>
@@ -701,7 +616,7 @@ function _updateRoute(){
     <label class="check" style="flex-basis:100%;margin:.2rem 0 0"><input type="checkbox" id="keepfirst"${S.keepFirst?" checked":""}> Keep my first stop as the starting point</label>
     <p class="muted small" style="flex-basis:100%;margin:0">Optimise finds the shortest walk through your posters, so people don’t criss-cross the hall or double back. It uses the map, so it can’t see how busy each zone is.</p>
     <p class="muted small" style="flex-basis:100%;margin:0">${d.autoOpt?"The route stays optimised as you add posters.":"You’ve set the order yourself, so it won’t change. Optimise my route turns automatic ordering back on."}</p>`;
-  $("#saveactions").innerHTML=missing.length?`<p class="flag" style="flex-basis:100%;margin:0">Fix the ${plural(missing.length,"poster")} on another day before you save.</p><button class="btn primary" disabled>Save tour (private)</button><button class="btn" disabled>Save and publish (public)</button><button class="btn" disabled>Walk it now</button>`:`<button class="btn primary" data-act="save">Save tour (private)</button><button class="btn primary" data-act="savepublish">Save and publish (public)</button><button class="btn" data-act="startdraft">Walk it now</button><p class="muted small" style="flex-basis:100%;margin:0">Private tours are saved only in this browser, on this device, and only you can see them. Published tours go in the Browse directory, so anyone using Poster Path can find and add them. You’ll check the details before a tour goes public.</p>`;
+  $("#saveactions").innerHTML=missing.length?`<p class="flag" style="flex-basis:100%;margin:0">Fix the ${plural(missing.length,"poster")} on another day before you save.</p><button class="btn primary" disabled>Save tour (private)</button><button class="btn" disabled>Save and publish (public)</button><button class="btn" disabled>Walk it now</button>`:`<button class="btn primary" data-act="save">Save tour (private)</button>${Dir.status==="off"?`<button class="btn" disabled>Save and publish (public)</button>`:`<button class="btn primary" data-act="savepublish">Save and publish (public)</button>`}<button class="btn" data-act="startdraft">Walk it now</button><p class="muted small" style="flex-basis:100%;margin:0">Private tours are saved only in this browser, on this device, and only you can see them. Published tours go in the Browse directory, so anyone using Poster Path can find and follow them. No name is collected, so a published tour isn’t linked to you in the app. You’ll check the details before it goes public.</p>${Dir.status==="off"?`<p class="flag" style="flex-basis:100%;margin:0">Publishing isn’t available in this version, because the shared directory needs a server. You can still save privately and share a tour with a code.</p>`:""}`;
   updateCount();
 }
 function _updateResults(){
@@ -771,15 +686,12 @@ function renderWalk(){
   if(!w){$("#main").innerHTML=`<section><h2>Walk</h2><div class="empty">Pick a tour first. Open Tours and choose “Walk this tour”.</div><div class="row" style="margin-top:.8rem"><button class="btn primary" data-act="tab" data-v="tours">Choose a tour</button></div></section>`;return}
   const t=w.tour,i=w.i,s=t.stops[i],p=P.get(s.pid),pr=progress()[t.id]||{visited:{},notes:{}};
   const remote=LS.get("pw:remote",false),done=Object.keys(pr.visited||{}).length,run=runOf(t),fin=!!(w.showFinish&&run);
-  const prompt=s.prompt||"";
   const miss=t.sessionId&&!inSession(s.pid,t.sessionId);
   const notes=t.stops.map(st=>({p:P.get(st.pid),n:((pr.notes||{})[st.pid]||"").trim()})).filter(x=>x.n);
   $("#main").innerHTML=`
   <section>
     <h2>${esc(t.title)}</h2>
-    <p class="muted">${whoLine(t)}${done} of ${t.stops.length} visited.</p>
-    ${calHtml(t)}
-    ${t.role==="guide"&&t.access?`<p class="small"><strong>Access notes:</strong> ${esc(t.access)}</p>`:""}
+    <p class="muted">${esc(whenText(t))}. ${done} of ${t.stops.length} visited.</p>
     <label class="check" style="margin-bottom:0"><input type="checkbox" id="remote"${remote?" checked":""}> I’m walking this remotely</label>
     <p class="muted small" style="margin:0">Hides locations and the map, and puts each poster’s links first. When poster files are in the programme data, they appear here as links.</p>
     ${fin?`<div class="finish" role="region" aria-label="Tour finished">
@@ -804,7 +716,6 @@ function renderWalk(){
       ${remote?linksHtml(p):""}
       <details><summary>Read the abstract</summary><p>${esc(p.abstract)}</p></details>
       ${remote?"":linksHtml(p)}
-      ${prompt?`<div class="prompt"><strong>From the guide</strong><br>${esc(prompt)}</div>`:""}
       ${remote?"":`<div style="margin:1rem 0">${mapSVG(t,i,pr.visited)}</div>`}
       <label for="note">Your note (stays on this device)</label>
       <textarea id="note" rows="2" data-note="${p.id}">${esc((pr.notes||{})[p.id]||"")}</textarea>
@@ -843,7 +754,7 @@ async function loadPhotos(t,p,fin){
 
 /* ---------- actions ---------- */
 function plainList(t){
-  return t.title+(t.by?(t.role==="guide"?" (guide: ":" (curated by: ")+t.by+(t.role==="guide"&&t.email?", "+t.email:"")+")":"")+"\n"+whenText(t)+"\n"+(t.role==="guide"&&t.access?"Access notes: "+t.access+"\n":"")+t.stops.map((s,i)=>{const p=P.get(s.pid);return (i+1)+". "+locText(p)+": "+p.title+(s.prompt?"\n   Note: "+s.prompt:"")}).join("\n");
+  return t.title+"\n"+whenText(t)+"\n"+t.stops.map((s,i)=>{const p=P.get(s.pid);return (i+1)+". "+locText(p)+": "+p.title}).join("\n");
 }
 function saveDraftAsTour(){
   const d=S.draft;
@@ -851,9 +762,8 @@ function saveDraftAsTour(){
   if(!d.sessionId){say("Add a poster first so the tour has a day");return null}
   const off=d.stops.filter(s=>!inSession(s.pid,d.sessionId));
   if(off.length){say(plural(off.length,"poster")+" "+(off.length===1?"isn’t":"aren’t")+" on "+SES.get(d.sessionId).date+". Remove "+(off.length===1?"it":"them")+" or change the day first.");return null}
-  if(d.role==="guide"&&!d.startTime){say("Add a start time for your guided walk");$("#t-start")&&$("#t-start").focus();return null}
   if(!d.title.trim())d.title="Poster walk, "+(SES.get(d.sessionId)?SES.get(d.sessionId).date:"");
-  const t=JSON.parse(JSON.stringify(d));delete t.auto;if(t.role!=="guide"){t.email="";t.access="";t.startTime="";t.cap=8}else{t.cap=Math.max(2,Math.min(12,+t.cap||8))}
+  const t=JSON.parse(JSON.stringify(d));delete t.auto;
   const k=S.mine.findIndex(x=>x.id===t.id);
   if(k>=0)S.mine[k]=t;else S.mine.unshift(t);
   LS.set("pw:mine",S.mine);saveDraft();if(t.published)Dir.sync();return t;
@@ -911,72 +821,130 @@ function refreshAfterStops(){autoSession();if(S.draft.autoOpt)optimiseRoute(true
 
 /* ---------- shared directory (needs the viewer's db and user capabilities) ---------- */
 const Dir={
-  status:"loading",db:null,user:null,me:null,tours:[],joins:[],
+  status:"loading",mode:null,db:null,user:null,me:null,tours:[],joins:[],counts:new Map(),
+  countFor(tid){return this.mode==="supabase"?(this.counts.get(tid)||0):this.joins.filter(j=>j.tid===tid).length},
   async init(){
-    const to=setTimeout(()=>{if(Dir.status==="loading"){Dir.status="off";Dir.changed()}},10000);
+    const to=setTimeout(()=>{if(Dir.status==="loading"){Dir.status="off";Dir.changed()}},12000);
     try{
-      if(!window.claude||!window.claude.use){clearTimeout(to);this.status="off";this.changed();return}
-      this.db=await window.claude.use("db");this.user=await window.claude.use("user");
-      this.me=this.user?await this.user.id():null;
-      if(!this.db||!this.me){clearTimeout(to);this.status="off";this.changed();return}
-      this.db.collection("tours").onSnapshot(snap=>{
-        const out=[];
-        snap.docs.forEach(d=>{const t=(d.data()||{}).tours||{};Object.keys(t).forEach(k=>out.push(Object.assign({},t[k],{id:k,guideId:d.id})))});
-        out.sort((a,b)=>(b.at||0)-(a.at||0));Dir.tours=out;Dir.status="ready";clearTimeout(to);Dir.changed();
-      },()=>{Dir.status="off";Dir.changed()});
-      this.db.collection("joins").onSnapshot(snap=>{
-        const out=[];
-        snap.docs.forEach(d=>{const a=(d.data()||{}).adds||{};Object.keys(a).forEach(k=>out.push({tid:k,joiner:d.id,guide:a[k].guide,at:a[k].at||0}))});
-        Dir.joins=out;Dir.changed();
-      },()=>{});
-    }catch(e){clearTimeout(to);this.status="off";this.changed()}
+      if(window.claude&&window.claude.use){this.mode="claude";await this.claudeInit(to)}
+      else if(SUPABASE&&SUPABASE.url){this.mode="supabase";await this.sbInit(to)}
+      else{clearTimeout(to);this.status="off";this.changed()}
+    }catch(e){clearTimeout(to);console.warn("directory",e);this.status="off";this.changed()}
   },
-  changed(){if(S.view==="tours")updateSoon();if(S.view==="browse")updateBrowse();if(S.view==="build")updateMeter();updateInbox()},
-  payload(t){return {title:t.title,by:t.by,email:t.email||"",access:t.access||"",blurb:t.blurb||"",pace:t.pace,sessionId:t.sessionId,role:t.role==="guide"?"guide":"curator",cap:t.cap||8,startTime:t.startTime||"",stops:t.stops.map(s=>s.prompt?[s.pid,s.prompt]:[s.pid]),at:t.publishedAt||Date.now()}},
+  async claudeInit(to){
+    this.db=await window.claude.use("db");this.user=await window.claude.use("user");
+    this.me=this.user?await this.user.id():null;
+    if(!this.db||!this.me){clearTimeout(to);this.status="off";this.changed();return}
+    this.db.collection("tours").onSnapshot(snap=>{
+      const out=[];
+      snap.docs.forEach(d=>{const t=(d.data()||{}).tours||{};Object.keys(t).forEach(k=>out.push(Object.assign({},t[k],{id:k,ownerId:d.id})))});
+      out.sort((a,b)=>(b.at||0)-(a.at||0));Dir.tours=out;Dir.status="ready";clearTimeout(to);Dir.changed();
+    },()=>{Dir.status="off";Dir.changed()});
+    this.db.collection("joins").onSnapshot(snap=>{
+      const out=[];
+      snap.docs.forEach(d=>{const a=(d.data()||{}).adds||{};Object.keys(a).forEach(k=>out.push({tid:k,joiner:d.id,at:a[k].at||0}))});
+      Dir.joins=out;Dir.changed();
+    },()=>{});
+  },
+  /* ----- Supabase ----- */
+  async sbToken(){
+    let s=LS.get("pw:sb",null);const now=Math.floor(Date.now()/1000);
+    if(s&&s.exp>now+60)return s.access;
+    const save=d=>{s={access:d.access_token,refresh:d.refresh_token,exp:now+(d.expires_in||3600),uid:d.user.id};LS.set("pw:sb",s);return s.access};
+    if(s&&s.refresh){
+      const r=await fetch(SUPABASE.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SUPABASE.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh})});
+      if(r.ok)return save(await r.json());
+    }
+    const r=await fetch(SUPABASE.url+"/auth/v1/signup",{method:"POST",headers:{apikey:SUPABASE.key,"Content-Type":"application/json"},body:"{}"});
+    if(!r.ok)throw new Error("anonymous sign-in failed ("+r.status+")");
+    return save(await r.json());
+  },
+  async sbFetch(path,opt){
+    opt=opt||{};const tok=await this.sbToken();
+    return fetch(SUPABASE.url+path,Object.assign({},opt,{headers:Object.assign({apikey:SUPABASE.key,Authorization:"Bearer "+tok},opt.headers||{})}));
+  },
+  async sbInit(to){
+    await this.sbToken();this.me=(LS.get("pw:sb",{})||{}).uid;
+    await this.refresh();clearTimeout(to);
+    setInterval(()=>{if(!document.hidden)Dir.refresh()},25000);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)Dir.refresh()});
+  },
+  async refresh(){
+    if(this.mode!=="supabase")return;
+    try{
+      const [rt,rj,rc]=await Promise.all([
+        this.sbFetch("/rest/v1/tours?select=id,owner,data,published_at&order=published_at.desc&limit=500"),
+        this.sbFetch("/rest/v1/follows?select=tour_id,follower,created_at"),
+        this.sbFetch("/rest/v1/follow_counts?select=tour_id,n")]);
+      if(!rt.ok)throw new Error("tours "+rt.status+" "+await rt.text());
+      this.tours=(await rt.json()).map(r=>Object.assign({},r.data,{id:r.id,ownerId:r.owner,at:Date.parse(r.published_at)||0}));
+      this.joins=rj.ok?(await rj.json()).map(r=>({tid:r.tour_id,joiner:r.follower,at:Date.parse(r.created_at)||0})):[];
+      this.counts=new Map(rc.ok?(await rc.json()).map(r=>[r.tour_id,r.n]):[]);
+      this.status="ready";
+    }catch(e){console.warn("directory",e);if(this.status!=="ready")this.status="off"}
+    this.changed();
+  },
+  changed(){
+    if(this._shown!==this.status){this._shown=this.status;if(S.view==="tours")renderTours();if(S.view==="build")updateRoute()}
+    if(S.view==="tours")updateFollowCounts();
+    if(S.view==="browse"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#browselist")))updateBrowse();
+    if(S.view==="build")updateMeter();
+  },
+  payload(t){return {title:t.title,blurb:t.blurb||"",pace:t.pace,sessionId:t.sessionId,stops:t.stops.map(s=>[s.pid]),at:t.publishedAt||Date.now()}},
   async sync(){
     if(this.status!=="ready")return false;
+    if(this.mode==="supabase"){
+      try{
+        const pub=S.mine.filter(t=>t.published),ids=new Set(pub.map(t=>t.id));
+        for(const t of pub){
+          const r=await this.sbFetch("/rest/v1/tours?on_conflict=id",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:t.id,data:Dir.payload(t)})});
+          if(!r.ok)throw new Error("save "+r.status+" "+await r.text());
+        }
+        for(const t of this.tours.filter(x=>x.ownerId===this.me&&!ids.has(x.id)))await this.sbFetch("/rest/v1/tours?id=eq."+encodeURIComponent(t.id),{method:"DELETE"});
+        await this.refresh();return true;
+      }catch(e){console.warn("directory",e);return false}
+    }
     const o={};S.mine.filter(t=>t.published).forEach(t=>{o[t.id]=Dir.payload(t)});
     try{await this.db.doc("tours/"+this.me).set({tours:o});return true}catch(e){return false}
   },
-  async pushJoins(){try{await this.db.doc("joins/"+this.me).set({adds:S.joins});return true}catch(e){return false}}
+  async pushJoins(){
+    if(this.mode==="supabase"){
+      try{
+        const want=S.joins;
+        for(const tid of Object.keys(want)){
+          if(this.joins.some(j=>j.tid===tid&&j.joiner===this.me))continue;
+          const w=want[tid];
+          const r=await this.sbFetch("/rest/v1/follows",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({tour_id:tid})});
+          if(!r.ok)console.warn("directory",await r.text());
+        }
+        for(const j of this.joins.filter(j=>j.joiner===this.me&&!want[j.tid]))await this.sbFetch("/rest/v1/follows?tour_id=eq."+encodeURIComponent(j.tid)+"&follower=eq."+this.me,{method:"DELETE"});
+        await this.refresh();return true;
+      }catch(e){console.warn("directory",e);return false}
+    }
+    try{await this.db.doc("joins/"+this.me).set({adds:S.joins});return true}catch(e){return false}
+  }
 };
 function asTour(c){
-  if(c.starter)return c;
-  return {id:c.id,title:c.title,by:c.by||"",email:c.email||"",access:c.access||"",blurb:c.blurb||"",pace:nearestPace(c.pace||DEFAULT_PACE),sessionId:c.sessionId||null,role:c.role||(c.startTime?"guide":"curator"),cap:c.cap||8,startTime:c.startTime||"",
-    stops:(c.stops||[]).filter(x=>P.has(x[0])).map(x=>({pid:x[0],prompt:x[1]||""}))};
+  return {id:c.id,title:c.title,blurb:c.blurb||"",pace:nearestPace(c.pace||DEFAULT_PACE),sessionId:c.sessionId||null,
+    stops:(c.stops||[]).filter(x=>P.has(x[0])).map(x=>({pid:x[0],prompt:""}))};
 }
-function adoptTour(c,told,asSelf){
+function followTour(c){
   const copy=JSON.parse(JSON.stringify(asTour(c)));
-  copy.id=uid();delete copy.starter;
-  if(!c.starter){copy.origin={tid:c.id,guide:c.guideId}}
-  if(asSelf){copy.role="curator";copy.startTime="";copy.access="";copy.email=""}
+  copy.id=uid();copy.origin={tid:c.id};
   S.mine.unshift(copy);LS.set("pw:mine",S.mine);
-  if(told&&!c.starter){S.joins[c.id]={guide:c.guideId,at:Date.now()};LS.set("pw:joins",S.joins);Dir.pushJoins()}
-  say(told?"Added. "+(c.by||"The guide")+" can see your name.":asSelf?"Added as a self-guided route":"Added to your tours");
+  S.joins[c.id]={at:Date.now()};LS.set("pw:joins",S.joins);Dir.pushJoins();
+  say("Following. It’s in your tours.");
 }
 function browseItem(c){
-  const t=asTour(c),guided=t.role==="guide",mineT=c.guideId===Dir.me;
-  const have=S.mine.some(x=>x.origin&&x.origin.tid===c.id);
-  const taken=Dir.joins.filter(j=>j.tid===c.id).length,cap=t.cap||8,full=guided&&taken>=cap;
-  const by=t.by?esc(t.by):(guided?"Unnamed guide":"anonymous");
+  const t=asTour(c),mineT=c.ownerId===Dir.me,have=S.mine.some(x=>x.origin&&x.origin.tid===c.id),n=Dir.countFor(c.id);
   return `<li id="b-${c.id}">
-    <h3>${esc(t.title||"Untitled tour")} <span class="chip">${esc(dayChip(t))}</span> <span class="chip">${guided?"Guided walk":"Self-guided route"}</span></h3>
+    <h3>${esc(t.title||"Untitled tour")} <span class="chip">${esc(dayChip(t))}</span></h3>
     <p class="muted small">${esc(t.blurb||"")}</p>
-    <p class="small">${guided?"Guide: "+by+(t.email?`, <a href="mailto:${esc(t.email)}">${esc(t.email)}</a>`:""):"Curated by "+by}</p>
-    ${guided&&t.access?`<p class="small"><strong>Access notes:</strong> ${esc(t.access)}</p>`:""}
-    <p class="small">${esc(tourSummary(t))}${guided?". "+taken+" of "+cap+" places taken"+(full?". This walk is full":""):""}</p>
-    ${guided?calHtml(t):""}
+    <p class="small">${esc(tourSummary(t))}. ${n===1?"1 person follows":n+" people follow"} this tour</p>
     <details><summary>See the ${t.stops.length} posters</summary><ol style="padding-left:1.2rem;margin:.3rem 0">${t.stops.map(s=>{const p=P.get(s.pid);return `<li style="margin-bottom:.5rem">${esc(p.title)}<br><span class="where">${esc(dayOf(p))}, ${esc(locText(p))}</span></li>`}).join("")}</ol></details>
     <div class="row" style="margin-top:.4rem">
-      ${mineT?`<span class="chip">This is your tour</span>${S.mine.some(x=>x.id===c.id)?` <button class="btn primary sm" data-act="walkorigin" data-id="${c.id}">Walk it</button> <button class="btn sm" data-act="edit" data-id="${c.id}">Edit</button>`:""}`:have?`<span class="chip">In your tours</span> <button class="btn primary sm" data-act="walkorigin" data-id="${c.id}">Walk it</button>`:guided&&!full?`<button class="btn primary sm" data-act="addask" data-id="${c.id}" aria-expanded="${S.adding===c.id}">Add to my tours</button>`:`<button class="btn primary sm" data-act="addself" data-id="${c.id}">${guided?"Add as a self-guided route":"Add to my tours"}</button>`}
+      ${mineT?`<span class="chip">This is your tour</span>${S.mine.some(x=>x.id===c.id)?` <button class="btn primary sm" data-act="walkorigin" data-id="${c.id}">Walk it</button>`:""}`:have?`<span class="chip">Following</span> <button class="btn primary sm" data-act="walkorigin" data-id="${c.id}">Walk it</button> <button class="btn quiet sm" data-act="unfollow" data-id="${c.id}">Unfollow</button>`:`<button class="btn primary sm" data-act="follow" data-id="${c.id}">Follow this tour</button>`}
     </div>
-    ${full&&!mineT&&!have?`<p class="muted small" style="margin:.3rem 0 0">This walk is full. You can still add the route and walk it on your own, at any time.</p>`:""}
-    ${S.adding===c.id?`<div class="note"><p style="margin:0 0 .4rem"><strong>Before you add this walk</strong></p>
-      <p style="margin:.2rem 0">${by} is guiding this walk at ${esc(t.startTime||"a set time")}. If you choose “Add and tell the guide”, they will see your name on their Tours page, so they know to expect you and can wait for you at the start.</p>
-      <p style="margin:.2rem 0">They see it the next time they open Poster Path. It can’t send emails or alerts${t.email?", so you may also want to write to them at "+esc(t.email):""}.</p>
-      <p style="margin:.2rem 0">To get a reminder, use “Add to Google Calendar” or “Add to Outlook calendar” on this tour in your Tours list.</p>
-      <p style="margin:.2rem 0">Prefer to keep it private? “Add without telling” copies the walk to your list and the guide sees nothing. “Add as a self-guided route” keeps only the route, to walk on your own.</p>
-      <div class="row" style="margin-top:.5rem"><button class="btn primary sm" data-act="addtell" data-id="${c.id}">Add and tell the guide</button><button class="btn sm" data-act="addquiet" data-id="${c.id}">Add without telling</button><button class="btn sm" data-act="addself" data-id="${c.id}">Add as a self-guided route</button><button class="btn quiet sm" data-act="addcancel">Cancel</button></div></div>`:""}
   </li>`;
 }
 const Browse={rk:new Map()};
@@ -984,14 +952,13 @@ function renderBrowse(){
   const days=[...new Set([...SES.values()].sort((a,b)=>a.start-b.start).map(s=>s.date))];
   $("#main").innerHTML=`<section>
     <h2>Browse tours</h2>
-    <p class="muted">Tours made by people at CHI. Add one to your list and walk it. No code needed.</p>
-    <div class="note"><strong>When you add a tour</strong>
-      <p style="margin:.3rem 0 0">The guide who made it can see that you added it, along with your name, so they know to expect you and can wait for you at the start. You choose each time: “Add and tell the guide” or “Add without telling”. Guides see new names the next time they open Poster Path. It can’t send emails or alerts.</p></div>
+    <p class="muted">Tours made by people at CHI. Follow one to add it to your list and walk it. No code needed.</p>
+    <div class="note"><strong>Following a tour</strong>
+      <p style="margin:.3rem 0 0">Following a tour adds it to your own tours and adds one to a public count of followers. No names or accounts are involved, so nobody can tell who follows what. Press Unfollow to take your one off the count.</p></div>
     <div class="grid2">
-      <div><label for="bq">Search tours</label><input type="search" id="bq" value="${esc(S.bq)}" autocomplete="off" placeholder="Topic, guide or poster title"></div>
+      <div><label for="bq">Search tours</label><input type="search" id="bq" value="${esc(S.bq)}" autocomplete="off" placeholder="Topic or poster title"></div>
       <div><label for="bday">Day</label><select id="bday"><option value="">Any day</option>${days.map(d=>`<option${S.bday===d?" selected":""}>${esc(d)}</option>`).join("")}</select></div>
     </div>
-    <div class="grid2"><div><label for="brole">Type of tour</label><select id="brole"><option value="">Any</option><option value="guide"${S.brole==="guide"?" selected":""}>Guided walks</option><option value="curator"${S.brole==="curator"?" selected":""}>Self-guided routes</option></select></div></div>
     <p class="muted small">Tours are listed by day, in a different order each visit, so no tour stays at the top.</p>
     <p class="muted small" id="dirstate" aria-live="polite"></p>
     <ul class="list" id="browselist"></ul>
@@ -1004,10 +971,8 @@ function updateBrowse(){
   const keep=c=>{
     const t=asTour(c);if(!t.stops.length)return false;
     if(S.bday){const s=SES.get(t.sessionId);if(!s||s.date!==S.bday)return false}
-    if(S.brole==="guide"&&t.role!=="guide")return false;
-    if(S.brole==="curator"&&t.role==="guide")return false;
     if(!terms.length)return true;
-    const hay=(t.title+" "+t.blurb+" "+t.by+" "+t.stops.map(s=>P.get(s.pid).title).join(" ")).toLowerCase();
+    const hay=(t.title+" "+t.blurb+" "+t.stops.map(s=>P.get(s.pid).title).join(" ")).toLowerCase();
     return terms.every(x=>hay.includes(x));
   };
   const rk=Browse.rk,rnd=id=>{if(!rk.has(id))rk.set(id,Math.random());return rk.get(id)};
@@ -1015,23 +980,6 @@ function updateBrowse(){
   const comm=Dir.status==="ready"?Dir.tours.filter(keep).sort(byTime):[],starters=S.starters.filter(keep).sort(byTime);
   $("#dirstate").textContent=Dir.status==="loading"?"Loading the directory…":Dir.status==="off"?"The shared directory isn’t available in this view, so there are no tours to browse. Sharing a tour code still works.":(Dir.tours.length?(()=>{const c=pickCounts();let n=0,N=0;P.forEach(p=>{if(p.loc){N++;if(c.get(p.id))n++}});return n+" of "+N+" posters with a listed location are on at least one tour."})():"No tours yet. Be the first: open Tours and choose Publish on one of yours.");
   list.innerHTML=comm.map(browseItem).join("")+starters.map(browseItem).join("")||`<li class="muted">No tours match.</li>`;
-}
-async function updateInbox(){
-  const sec=$("#inboxsec"),cnt=$("#inboxcount");
-  const mineJ=Dir.status==="ready"?Dir.joins.filter(j=>j.guide===Dir.me&&j.joiner!==Dir.me).sort((a,b)=>b.at-a.at):[];
-  const seen=LS.get("pw:inboxSeen",0),unseen=mineJ.filter(j=>j.at>seen).length;
-  if(cnt){cnt.hidden=!unseen;cnt.textContent=unseen}
-  if(!sec||S.view!=="tours")return;
-  const hasPub=S.mine.some(t=>t.published);
-  if(!mineJ.length&&!hasPub){sec.hidden=true;sec.innerHTML="";return}
-  const ps=Dir.user&&mineJ.length?await Dir.user.profiles([...new Set(mineJ.map(j=>j.joiner))]):{};
-  const sec2=$("#inboxsec");if(!sec2||S.view!=="tours")return;
-  const title=tid=>{const m=S.mine.find(t=>t.id===tid)||Dir.tours.find(t=>t.id===tid);return m?m.title:"one of your tours"};
-  sec2.hidden=false;
-  sec2.innerHTML=`<h2>People joining your tours</h2>
-    <p class="muted">These people added one of your published tours and chose to tell you. Wait for them at your start point. Poster Path can’t send emails or alerts, so new names appear here whenever you open it.</p>
-    ${mineJ.length?`<ul class="list" style="margin-top:.6rem">${mineJ.map(j=>`<li><strong>${esc((ps[j.joiner]&&ps[j.joiner].name)||"Someone")}</strong> added “${esc(title(j.tid))}” on ${esc(new Date(j.at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}))}${j.at>seen?` <span class="count">new</span>`:""}</li>`).join("")}</ul>
-    ${unseen?`<div class="row" style="margin-top:.5rem"><button class="btn sm" data-act="inboxseen">Mark all as seen</button></div>`:""}`:`<p class="muted">Nobody yet.</p>`}`;
 }
 
 document.addEventListener("click",async e=>{
@@ -1064,7 +1012,7 @@ document.addEventListener("click",async e=>{
     case "edit":{
       const t=findTour(id);if(!t)break;
       const copy=JSON.parse(JSON.stringify(t));
-      if(t.starter){copy.id=uid();delete copy.starter;copy.by="";copy.email=""}
+      if(t.starter||t.origin){copy.id=uid();delete copy.starter;delete copy.origin;delete copy.published;delete copy.publishedAt}
       if(copy.autoOpt===undefined)copy.autoOpt=false;S.draft=newDraft(copy);S.rday=SES.get(copy.sessionId)?SES.get(copy.sessionId).date:"";saveDraft();setView("build");break}
     case "walk":case "walkorigin":{
       const t=a==="walk"?findTour(id):(S.mine.find(x=>x.id===id)||S.mine.find(x=>x.origin&&x.origin.tid===id));
@@ -1087,28 +1035,17 @@ document.addEventListener("click",async e=>{
     case "publish":{
       const t=S.mine.find(x=>x.id===id);if(!t)break;
       if(Dir.status!=="ready"){say("The shared directory isn’t available here");break}
-      if(t.role==="guide"&&!(t.by||"").trim()){say("Add your full name to this tour first, so people know who to look for");break}
-      if(t.role==="guide"&&!t.startTime){say("Add a start time to this tour first");break}
       t.published=true;t.publishedAt=t.publishedAt||Date.now();LS.set("pw:mine",S.mine);S.publishing=null;
       const ok=await Dir.sync();if(!ok){t.published=false;LS.set("pw:mine",S.mine);say("Couldn’t publish. Try again in a moment.")}else say("Published. People can find it under Browse.");
       renderTours();break}
     case "unpublish":{
       const t=S.mine.find(x=>x.id===id);if(!t)break;
       t.published=false;LS.set("pw:mine",S.mine);await Dir.sync();say("Removed from the directory");renderTours();break}
-    case "addask":{const t=Dir.tours.find(x=>x.id===id);if(t){S.adding=id;updateBrowse()}break}
-    case "addcancel":S.adding=null;updateBrowse();break;
-    case "addtell":case "addquiet":{
-      const c=Dir.tours.find(x=>x.id===id);if(!c)break;
-      adoptTour(c,a==="addtell");S.adding=null;updateBrowse();break}
-    case "addself":{const c=Dir.tours.find(x=>x.id===id);if(c){adoptTour(c,false,true);S.adding=null;updateBrowse()}break}
-    case "settime":{d.startTime=el.dataset.t;saveDraft();const inp=$("#t-start");if(inp)inp.value=d.startTime;updateMeter();say("Start time set to "+d.startTime);break}
-    case "quieterstart":{
-      const tm=timing(d);let found=null;
-      for(let off=15;off<=240&&found==null;off+=15){for(const sg of [1,-1]){const c=tm.startMin+sg*off;if(c<480||c>1140)continue;const cf=conflicts(d,c);if(cf&&!cf.length){found=c;break}}}
-      if(found==null){say("I couldn’t find a clear start time within four hours");break}
-      d.startTime=min2hm(found);saveDraft();const inp=$("#t-start");if(inp)inp.value=d.startTime;updateMeter();say("Start moved to "+d.startTime);break}
-    case "addstarter":{const t=S.starters.find(x=>x.id===id);if(t){adoptTour(t,false)}updateBrowse();break}
-    case "inboxseen":LS.set("pw:inboxSeen",Date.now());updateInbox();break;
+    case "follow":{const c=Dir.tours.find(x=>x.id===id);if(c&&!S.mine.some(x=>x.origin&&x.origin.tid===id)){followTour(c);updateBrowse()}break}
+    case "unfollow":{
+      const t=S.mine.find(x=>x.origin&&x.origin.tid===id);
+      if(t){S.mine=S.mine.filter(x=>x!==t);LS.set("pw:mine",S.mine);delete S.joins[id];LS.set("pw:joins",S.joins);Dir.pushJoins();say("Unfollowed")}
+      updateBrowse();break}
     case "chip":{const q=el.dataset.q;if(S.chips.has(q))S.chips.delete(q);else S.chips.add(q);S.limit=30;updateResults();break}
     case "chipmode":S.chipMode=el.dataset.m;S.limit=30;updateResults();break;
     case "moretopics":S.topicMax=90;renderChips();updateResults();break;
@@ -1119,9 +1056,6 @@ document.addEventListener("click",async e=>{
     case "clearposters":
       if(S.confirmKey==="clearposters"){d.stops=[];S.confirmKey=null;autoSession();saveDraft();updateSessSelect();updateRoute();updateResults();say("All posters removed")}
       else{S.confirmKey="clearposters";el.textContent="Tap again to remove all"}break;
-    case "showtour":{
-      S.bq="";S.bday="";S.brole="";setView("browse");
-      setTimeout(()=>{const e=document.getElementById("b-"+id);if(e){e.scrollIntoView({block:"center"});e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),3500)}},60);break}
     case "chipclear":S.chips.clear();S.limit=30;updateResults();break;
     case "add":{const pid=+id;if(!d.stops.some(s=>s.pid===pid)){if(!S.rday)S.rday=dayOf(P.get(pid));d.stops.push({pid,prompt:""});refreshAfterStops();say("Added to your route")}break}
     case "unadd":d.stops=d.stops.filter(s=>s.pid!==+id);refreshAfterStops();say("Removed from your route");break;
@@ -1166,11 +1100,7 @@ document.addEventListener("click",async e=>{
 document.addEventListener("input",e=>{
   const t=e.target,d=S.draft;
   if(t.id==="t-title"){d.title=t.value;saveDraft()}
-  else if(t.id==="t-by"){d.by=t.value;saveDraft()}
-  else if(t.id==="t-email"){d.email=t.value;saveDraft()}
   else if(t.id==="t-blurb"){d.blurb=t.value;saveDraft()}
-  else if(t.id==="t-access"){d.access=t.value;saveDraft()}
-  else if(t.dataset&&t.dataset.prompt!=null){d.stops[+t.dataset.prompt].prompt=t.value;saveDraft()}
   else if(t.id==="q"){S.q=t.value;S.limit=30;updateResults()}
   else if(t.id==="bq"){S.bq=t.value;updateBrowse()}
   else if(t.dataset&&t.dataset.note){const all=progress(),w=S.walk,pr=all[w.tour.id]||(all[w.tour.id]={visited:{},notes:{}});pr.notes[t.dataset.note]=t.value;LS.set("pw:progress",all)}
@@ -1178,13 +1108,9 @@ document.addEventListener("input",e=>{
 document.addEventListener("change",async e=>{
   const t=e.target,d=S.draft;
   if(t.id==="t-pace"){d.pace=+t.value;saveDraft();updateRoute()}
-  else if(t.id==="t-start"){d.startTime=t.value;saveDraft();updateMeter()}
-  else if(t.id==="t-cap"){d.cap=Math.max(2,Math.min(12,+t.value||8));saveDraft()}
   else if(t.id==="only"){S.onlyDay=t.checked;S.limit=30;updateResults()}
   else if(t.id==="fresh"){S.fresh=t.checked;S.limit=30;updateResults()}
   else if(t.id==="rday"){setDay(t.value)}
-  else if(t.id==="brole"){S.brole=t.value;updateBrowse()}
-  else if(t.name==="role"){d.role=t.value;saveDraft();renderFormat();updateRoute()}
   else if(t.id==="keepfirst"){S.keepFirst=t.checked}
   else if(t.id==="remote"){LS.set("pw:remote",t.checked);renderWalk()}
 
@@ -1210,14 +1136,13 @@ function applyTheme(){
   await loadProgramme();
   S.starters=[];
   S.draft.stops=S.draft.stops.filter(s=>P.has(s.pid));
-  const roleOf=t=>t.role||(t.startTime?"guide":"curator");
-  S.draft.role=roleOf(S.draft);S.draft.cap=S.draft.cap||8;
-  S.mine.forEach(t=>{t.role=roleOf(t);t.cap=t.cap||8;if(t.autoOpt===undefined)t.autoOpt=false});
+  const clean=t=>{["role","cap","startTime","access","by","email","quiet"].forEach(k=>delete t[k])};
+  clean(S.draft);S.mine.forEach(t=>{clean(t);if(t.autoOpt===undefined)t.autoOpt=false});
   if(S.draft.autoOpt===undefined)S.draft.autoOpt=true;
   if(S.draft.sessionId&&SES.get(S.draft.sessionId))S.rday=SES.get(S.draft.sessionId).date;
-  setInterval(()=>{if(S.view==="tours")updateSoon()},60000);
-  S.draft.pace=nearestPace(S.draft.pace);S.draft.startTime=S.draft.startTime||"";S.draft.email=S.draft.email||"";S.draft.access=S.draft.access||"";
-  S.mine.forEach(t=>{t.pace=nearestPace(t.pace);t.startTime=t.startTime||"";t.email=t.email||"";t.access=t.access||"";t.stops=t.stops.filter(s=>P.has(s.pid))});
+  S.draft.pace=nearestPace(S.draft.pace);
+  S.mine.forEach(t=>{t.pace=nearestPace(t.pace);t.stops=t.stops.filter(s=>P.has(s.pid))});
+  try{localStorage.removeItem("pw:myname");localStorage.removeItem("pw:interestSeen");localStorage.removeItem("pw:inboxSeen")}catch(e){}
   updateCount();setView("tours");Dir.init();
 })();
 </script>
