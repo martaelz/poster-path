@@ -3,7 +3,7 @@
 Build a walking route through the CHI posters, keep it private or make it public, and follow other people's tours.
 A prototype for the CHI 2027 Digital Experience Competition.
 
-**Live app:** _add your GitHub Pages URL here_
+**Live app:** https://martaelz.github.io/poster-path/
 
 ## What it does
 
