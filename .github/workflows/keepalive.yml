@@ -1,0 +1,14 @@
+name: Keep the database awake
+# Free Supabase projects pause after a quiet week. This makes one small read each day.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one row
+        run: |
+          curl -fsS "https://tfuxbpfdadvzwtdybdhv.supabase.co/rest/v1/tours?select=id&limit=1" \
+            -H "apikey: sb_publishable_EFTTqVZACTvYP0P78TNUdQ_86m1PE5_"
